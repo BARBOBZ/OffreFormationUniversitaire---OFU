@@ -4,24 +4,40 @@
   <element>
     <id>UMLClass</id>
     <coordinates>
-      <x>490</x>
-      <y>200</y>
-      <w>210</w>
+      <x>0</x>
+      <y>470</y>
+      <w>400</w>
       <h>190</h>
     </coordinates>
-    <panel_attributes>&lt;&lt;Stereotype&gt;&gt;
-Package::FatClass
-{Some Properties}
+    <panel_attributes>Diplome
 --
--id: Long {composite}
-_-ClassAttribute: Long_
+-nom: String
+-date: Date
+-maxEtudiant: int
 --
-#Operation(i: int): int
-/+AbstractOperation()/
---
-Responsibilities
--- Resp1
--- Resp2</panel_attributes>
++ creerDiplome(nom: String, date: Date,
+	maxEtudiant: int): Diplome
++ supprimerDiplome(nom: String)
++ modifierDiplome(ancienNom: String, nouveauNom: String,
+	maxEtudiant: int)</panel_attributes>
+    <additional_attributes/>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates>
+      <x>60</x>
+      <y>40</y>
+      <w>380</w>
+      <h>250</h>
+    </coordinates>
+    <panel_attributes>context Diplome
+
+inv nom : Diplomes.allInstances()-&gt;isUnique(nom)
+inv nom : not Set{'ALL','ASSIGN',
+	'COVER','CREATE','DEGREE','DISPLAY','EDIT','EXIT',
+	'GET','GRAPH','SELECT','TEACHER','TOTAL','TRACE',
+	'UE','YEAR','COST'}-&gt;excludes(self.nom.UpperCase())
+</panel_attributes>
     <additional_attributes/>
   </element>
 </diagram>
