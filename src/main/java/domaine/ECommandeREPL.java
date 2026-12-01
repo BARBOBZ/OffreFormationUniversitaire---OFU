@@ -26,8 +26,4 @@ public enum ECommandeREPL {
     ECommandeREPL(String name){
         this.name=name;
     }
-
-    public List<String> getAllCommande(){
-        return List.of(name());
-    }
 }

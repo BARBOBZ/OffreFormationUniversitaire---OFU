@@ -1,6 +1,6 @@
 package domaine;
 
-public enum TypeDiplome {
+public enum ETypeDiplome {
     BUT(3),
     LICENCE(3),
     MASTER(2),
@@ -8,7 +8,7 @@ public enum TypeDiplome {
 
     private int nbAnnee;
 
-    private TypeDiplome(int nbAnnee) {
+    private ETypeDiplome(int nbAnnee) {
         this.nbAnnee = nbAnnee;
     }
 

@@ -1,35 +1,43 @@
 package domaine;
 
-import exception.ForbidenNameException;
-import exception.NameAlreadyExistsException;
-
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
-
 public class Diplome {
+
     private String nom;
-    private Date date;
     private int maxEtudiant;
-    private TypeDiplome typeDiplome;
-    private int maxUE;
-    private List<Diplome> diplomes = new ArrayList<Diplome>();
+    private ETypeDiplome typeDiplome;
+    private static final int MAX_UE = 6;
 
-    public Diplome(String nom,Date date,int maxEtudiant,TypeDiplome typeDiplome,int maxUE){
-        for (ECommandeREPL commande : ECommandeREPL.values()) {
-            if (commande.name().equals(nom)) {
-                throw new ForbidenNameException(nom + " est déjà une commande REPL!");
-            }
+    public Diplome(String nom, int maxEtudiant, ETypeDiplome typeDiplome){
+        if(maxEtudiant < 0){
+            throw new IllegalArgumentException("Le nombre max d'étudiant ne peut pas être négatif, reçu : "+ maxEtudiant);
         }
-
-        for (Diplome diplome : this.diplomes) {
-            if (diplome.nom.equals(nom)) {
-                throw new NameAlreadyExistsException(nom + " ce diplôme existe déjà !");
-            }
+        if(nom.isBlank()){
+            throw new IllegalArgumentException("Le nom de diplômme ne peut pas être vide.");
         }
-
         this.nom=nom;
-        this.date=date;
         this.maxEtudiant=maxEtudiant;
+        this.typeDiplome=typeDiplome;
     }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public  int getMaxEtudiant() {
+        return maxEtudiant;
+    }
+
+
+    public ETypeDiplome getTypeDiplome() {
+        return typeDiplome;
+    }
+
+    public void setNom(String nom) {
+        this.nom = nom;
+    }
+
+    public void setMaxEtudiant(int maxEtudiant) {
+        this.maxEtudiant = maxEtudiant;
+    }
+
 }
